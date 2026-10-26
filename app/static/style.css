@@ -1,0 +1,78 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; }
+
+/* Admin */
+:root { --blue: #1f5fae; --blue-l: #e8f0fb; --line: #dde3ea; --muted: #6b7684; --bg: #f3f5f8; }
+body.admin { background: var(--bg); color: #1d2530; }
+.admin { max-width: 72rem; margin: 0 auto; padding: 0 1rem 3rem; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+         margin: 0 0 2rem; padding: 1rem 0; background: var(--blue); color: #fff;
+         box-shadow: 0 0 0 100vmax var(--blue); clip-path: inset(0 -100vmax); }  /* bar across the full width */
+header h1 { margin: 0; font-size: 1.3rem; font-weight: 600; letter-spacing: .02em; }
+header form { display: flex; align-items: center; gap: .8rem; font-size: .95rem; }
+.admin header button { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+.admin header button:hover { background: rgba(255,255,255,.15); }
+
+.drop { display: block; position: relative; border: 2px dashed #9fb3cc; border-radius: 12px; padding: 2.8rem 1rem;
+        text-align: center; cursor: pointer; background: #fff; font-size: 1.1rem; color: #33404f;
+        transition: background .15s, border-color .15s; }
+.drop small { color: var(--muted); font-size: .85rem; }
+.drop:hover, .drop.over { background: var(--blue-l); border-color: var(--blue); }
+.drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.error { color: #b00020; font-weight: 600; background: #fdecee; border-left: 4px solid #b00020;
+         padding: .7rem 1rem; border-radius: 6px; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 2rem; background: #fff;
+        border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+th { background: #f8fafc; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+th, td { text-align: left; vertical-align: top; padding: .9rem .8rem; border-bottom: 1px solid var(--line); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fafcff; }
+td a { color: var(--blue); font-weight: 600; text-decoration: none; }
+td a:hover { text-decoration: underline; }
+td small { color: var(--muted); }
+textarea { width: 100%; min-width: 14rem; font: .75rem ui-monospace, monospace; resize: vertical; padding: .4rem;
+           border: 1px solid var(--line); border-radius: 6px; background: #f8fafc; color: #33404f; }
+.st-ready, .st-error, .st-pending, .st-converting { font-weight: 600; }
+.st-ready { color: #1b7f3b; } .st-error { color: #b00020; } .st-pending, .st-converting { color: #a86400; }
+
+/* Viewer */
+.viewer { background: #000; color: #fff; height: 100vh; overflow: hidden; user-select: none; }
+#stage { position: relative; width: 100%; height: 100%; touch-action: pan-y; }
+#slide { width: 100%; height: 100%; object-fit: contain; display: block; -webkit-user-drag: none; }
+.nav { position: absolute; top: 0; bottom: 2.5rem; width: 15%; border: 0; background: none; color: #fff;
+       font-size: 3rem; opacity: .55; cursor: pointer; transition: opacity .2s;
+       text-shadow: 0 0 6px rgba(0,0,0,.8); }  /* also visible on white slides */
+.nav:hover, .nav:focus-visible { opacity: 1; }
+#prev:hover { background: linear-gradient(to right, rgba(0,0,0,.25), transparent); }
+#next:hover { background: linear-gradient(to left, rgba(0,0,0,.25), transparent); }
+#prev { left: 0; } #next { right: 0; }
+.nav:disabled { visibility: hidden; }
+.bar { position: absolute; right: 0; bottom: 0; display: flex; gap: .5rem; align-items: center;
+       padding: .3rem .6rem; background: rgba(0,0,0,.55); border-top-left-radius: 6px; font-size: .9rem; }
+.bar button { border: 0; background: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.msg { text-align: center; margin-top: 30vh; }
+
+/* Buttons, Aktionen, Login */
+.actions { white-space: nowrap; }
+.actions form { display: inline-block; margin: 0 .3rem .3rem 0; }
+.admin .btn, .admin button { display: inline-block; font: inherit; font-size: .85rem; padding: .4rem .8rem;
+               border: 1px solid #c3ccd6; border-radius: 6px; background: #fff; color: #1d2530; cursor: pointer;
+               transition: background .15s, border-color .15s; }
+.admin .btn:hover, .admin button:hover { background: var(--blue-l); border-color: var(--blue); }
+.admin button.copy { margin-top: .4rem; background: var(--blue); border-color: var(--blue); color: #fff; }
+.admin button.copy:hover { background: #174a88; }
+.admin form.delete button { color: #b00020; }
+.admin form.delete button:hover { background: #fdecee; border-color: #b00020; }
+
+.login { display: grid; place-content: center; min-height: 100vh; padding: 1rem; }
+.login main { width: min(24rem, 100%); background: #fff; padding: 2rem; border-radius: 12px;
+              border: 1px solid var(--line); box-shadow: 0 4px 20px rgba(0,0,0,.06); }
+.login h1 { margin: 0 0 1.5rem; font-size: 1.4rem; color: var(--blue); text-align: center; }
+.login form { display: grid; gap: 1rem; }
+.login label { display: grid; gap: .3rem; font-size: .9rem; color: #33404f; }
+.login input { font: inherit; padding: .55rem .7rem; border: 1px solid #c3ccd6; border-radius: 6px; }
+.login input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.admin.login button { padding: .6rem; font-size: 1rem; background: var(--blue); border-color: var(--blue); color: #fff; }
+.admin.login button:hover { background: #174a88; }
+.login .error { margin: 1rem 0 0; }

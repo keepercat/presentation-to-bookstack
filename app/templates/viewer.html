@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if not p.version %}<meta http-equiv="refresh" content="5">{% endif %}
+<title>{{ p.title }}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="viewer">
+{% if p.version %}
+<div id="stage" data-id="{{ p.id }}" data-slides="{{ p.slides }}" data-version="{{ p.version }}">
+  <img id="slide" alt="Slide" draggable="false">
+  <button id="prev" class="nav" aria-label="Previous slide">‹</button>
+  <button id="next" class="nav" aria-label="Next slide">›</button>
+  <div class="bar">
+    <span id="counter"></span>
+    <button id="fs" aria-label="Fullscreen">⛶</button>
+  </div>
+</div>
+<script src="/static/viewer.js"></script>
+{% elif p.status == "error" %}
+<p class="msg">This presentation could not be converted.</p>
+{% else %}
+<p class="msg">Presentation is being converted…</p>
+{% endif %}
+</body>
+</html>

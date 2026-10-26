@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if busy %}<meta http-equiv="refresh" content="3">{% endif %}
+<title>pptx-to-bookstack – Admin</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin">
+<header>
+  <h1>pptx-to-bookstack</h1>
+  <form method="post" action="/logout">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {{ user.name }}{% if user.admin %} (Admin){% endif %} <button>Log out</button>
+  </form>
+</header>
+
+<form class="autosubmit" action="/admin/upload" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label class="drop">
+    <span class="drop-text">Drop a PowerPoint file here or click<br>
+      <small>PPTX, PPSX, ODP, PDF – max. {{ max_mb }} MB</small></span>
+    <input type="file" name="file" accept="{{ accept }}" required>
+  </label>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<table>
+  <thead><tr><th>Title</th><th>Status</th><th>Slides</th><th>iframe code</th><th></th></tr></thead>
+  <tbody>
+  {% for p in items %}
+    <tr>
+      <td>{% if p.version %}<a href="/v/{{ p.id }}" target="_blank">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}
+        <br><small>{{ p.created }} · ID {{ p.id }}{% if user.admin %} · by {{ p.owner or "?" }}{% endif %}</small></td>
+      <td class="st-{{ p.status }}">
+        {% if p.status == "ready" %}ready
+        {% elif p.status == "error" %}Error<br><small>{{ p.error }}</small>
+          {% if p.version %}<br><small>(previous version stays visible)</small>{% endif %}
+        {% else %}converting…{% endif %}</td>
+      <td>{{ p.slides or "" }}</td>
+      <td>{% if p.version %}<textarea readonly rows="3">{{ iframe_code(p.id) }}</textarea>
+        <button type="button" class="copy">Copy iframe code</button>{% endif %}</td>
+      <td class="actions">
+        {% if p.status not in ("pending", "converting") %}
+        <form class="autosubmit" action="/admin/{{ p.id }}/replace" method="post" enctype="multipart/form-data">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <label class="btn"><span class="drop-text">Replace…</span>
+            <input type="file" name="file" accept="{{ accept }}" hidden></label>
+        </form>
+        {% endif %}
+        <form class="delete" action="/admin/{{ p.id }}/delete" method="post" data-title="{{ p.title }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button>Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">No presentations yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<script src="/static/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    ports:
+      - "6090:8000"
+    volumes:
+      - data:/data
+      - ./certs:/certs:ro
+    depends_on:
+      - gotenberg
+    restart: unless-stopped
+
+  gotenberg:
+    build: ./gotenberg
+    volumes:
+      - ./fonts:/usr/local/share/fonts/custom:ro
+    restart: unless-stopped
+
+volumes:
+  data:

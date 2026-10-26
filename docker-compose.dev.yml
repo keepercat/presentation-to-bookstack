@@ -1,0 +1,29 @@
+# Local only: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+# - nginx: simulates an embedding page (instead of BookStack) at http://localhost:8080/embed-test.html
+# - ad:    test Active Directory (Samba) with users anna, bernd (editors), chef (admin),
+#          fremd (no group) – password Test-Pass-123 for each;
+#          service account ldap-user / Svc-Pass-123 (dummy values, for testing only)
+services:
+  app:
+    environment:
+      AUTH_MODE: ldap   # the test AD has no TLS
+      PUBLIC_BASE_URL: http://localhost:6090
+      BOOKSTACK_ORIGINS: http://localhost:8080
+      LDAP_SERVERS: ldap://10.255.255.1 ldap://ad   # the first IP never answers -> tests the failover
+      LDAP_BIND_USER: ldap-user@test.local
+      LDAP_BIND_PASSWORD: Svc-Pass-123
+      LDAP_BASE_DN: DC=test,DC=local
+      LDAP_GROUP_EDITORS: CN=Folien-Redakteure,CN=Users,DC=test,DC=local
+      LDAP_GROUP_ADMINS: CN=Folien-Admins,CN=Users,DC=test,DC=local
+    depends_on:
+      - ad
+
+  ad:
+    build: ./dev/samba
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./dev:/usr/share/nginx/html:ro

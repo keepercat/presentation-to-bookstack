@@ -1,0 +1,24 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+
+# Secrets and local configuration
+.env
+*.pem
+*.key
+
+# Runtime data (uploads, slide images, SQLite)
+data/
+
+# Proprietary fonts and internal certificates do not belong in the repo
+fonts/*
+!fonts/.gitkeep
+!fonts/README.md
+certs/*
+!certs/.gitkeep
+!certs/README.md
+
+# Local AI assistant instructions
+CLAUDE.md
+.claude/
