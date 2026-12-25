@@ -15,6 +15,8 @@ Placeholders in this guide – replace them with your real values:
 
 ## Part A – Test locally (development machine)
 
+> The dev compose file uses the test AD (`AUTH_MODE=ldap`). To try local users (`AUTH_MODE=local`) instead, leave it out and run `./install.sh`.
+
 ### A1. `.env`
 ```bash
 cp .env.example .env
@@ -183,7 +185,7 @@ ALLOWED_IFRAME_SOURCES="https://*.draw.io https://*.youtube.com https://*.youtub
 ### B7. Acceptance
 - [ ] `https://<folien-domain>/health` in the browser → `{"status":"ok"}`, certificate without warning
 - [ ] `http://<folien-domain>` redirects to HTTPS
-- [ ] Login at `https://<folien-domain>/admin` with a Windows account works; an account without the group is rejected
+- [ ] Login at `https://<folien-domain>/admin` works: with `AUTH_MODE=local` using a local user (a wrong password is rejected), otherwise with a Windows account (an account without the group is rejected)
 - [ ] Upload a test PPTX → status `ready`, preview correct
 - [ ] Paste the iframe code into a BookStack test page → the viewer appears and works
 - [ ] Check headers: `curl -sI https://<folien-domain>/login | grep -i frame` → `frame-ancestors 'none'` and `X-Frame-Options: DENY`;
@@ -206,7 +208,7 @@ docker compose ps
 ```
 
 ### Backup
-All data (database, originals, slide images) lives in the volume `<folder-name>_data`, so `pptx-to-bookstack_data` for the clone above. `docker volume ls` shows the exact name.
+All data (database, originals, slide images) lives in the volume `<folder-name>_data`, so `pptx-to-bookstack_data` for the clone above (after the README quick start it is `presentation-to-bookstack_data`). Check with `docker volume ls` and adjust the name in the commands below.
 ```bash
 docker run --rm -v pptx-to-bookstack_data:/data -v "$PWD":/backup alpine \
   tar czf /backup/folien-data-$(date +%F).tgz -C /data .

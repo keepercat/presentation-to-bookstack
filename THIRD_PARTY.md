@@ -31,4 +31,4 @@ Transitive packages with a notable license: `certifi` (MPL-2.0), `typing_extensi
 | Carlito, Caladea (`fonts-crosextra-*`) | SIL OFL 1.1 | Debian packages in the Gotenberg image |
 | Liberation Fonts (`fonts-liberation`) | SIL OFL 1.1 | Debian package in the Gotenberg image |
 | Microsoft Core Fonts (`ttf-mscorefonts-installer`) | Microsoft-EULA | downloaded at build time, not in the repo; whoever builds the image accepts the EULA |
-| Samba (nur `dev/`) | GPL-3.0 | test AD container, local only |
+| Samba (only `dev/`) | GPL-3.0 | test AD container, local only |

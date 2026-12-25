@@ -100,6 +100,7 @@ Everything else is described in **[deployment.md](deployment.md)**:
   **By building it you accept the Microsoft EULA for these fonts yourself.** If you do not want that, remove `ttf-mscorefonts-installer`
   and the matching `debconf` line in `gotenberg/Dockerfile`; the free substitute fonts (Carlito, Caladea, Liberation) remain.
 - Your own licensed fonts (e.g. Calibri) and the CA certificates only live locally in `fonts/` and `certs/` and are not checked in.
+- Do not publish the built Gotenberg image to a registry: the Microsoft font EULA restricts redistribution.
 
 ## Security notes
 
@@ -110,9 +111,11 @@ Everything else is described in **[deployment.md](deployment.md)**:
 
 ## Status
 
+Not affiliated with BookStack or Microsoft.
+
 Best-effort project: there is no guarantee of support, updates or answers to issues.
 
 ## License
 
-[MIT](LICENSE). Licenses of the components used: [THIRD_PARTY.md](THIRD_PARTY.md). Gotenberg (MIT) runs as a separate container,
+[MIT-0](LICENSE): do what you want with the code, no attribution required. The components used keep their own licenses: [THIRD_PARTY.md](THIRD_PARTY.md). Gotenberg (MIT) runs as a separate container,
 Poppler/`pdftoppm` (GPL) as a separate process; neither is linked into the code.

@@ -214,7 +214,7 @@ def render_admin(request, user, error=None, status_code=200):
 
 def store_upload(file, pid, ver):
     """Validates and stores the file as <pid>/v<ver>/orig.<ext>. Returns an error message or None."""
-    # ponytail: the file is already completely in the temp directory here; the hard limit is set by the reverse proxy
+    # shortcut: the file is already completely in the temp directory here; the hard limit is set by the reverse proxy
     if file.size is not None and file.size > MAX_UPLOAD_BYTES:
         return f"File is larger than {MAX_UPLOAD_BYTES // 1024 // 1024} MB."
     ext = check_upload(file.filename, file.file.read(8))
